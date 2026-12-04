@@ -31,7 +31,7 @@ const TRACKED_REPOSITORIES = [
     id: 'auto-cookie-accepter',
     target: 'chrome',
     name: 'Auto Cookie Accepter',
-    description: 'Automatically handles cookie consent banners in Minimal or Accept All mode and logs handled sites locally (never logs Incognito).',
+    description: 'Automatically handles cookie consent banners in Minimal or Accept All mode and logs handled sites locally.',
     assetPattern: /auto-cookie-accepter.*\.zip$/i
   }
 ];
