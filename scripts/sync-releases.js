@@ -25,6 +25,14 @@ const TRACKED_REPOSITORIES = [
     name: 'Captcha Solver',
     description: 'Privacy-preserving, zero-cost client-side distorted text challenge recognition and autofill.',
     assetPattern: /captcha.*\.zip$/i
+  },
+  {
+    repo: 'yzentler/autoCookieExceptor',
+    id: 'auto-cookie-accepter',
+    target: 'chrome',
+    name: 'Auto Cookie Accepter',
+    description: 'Automatically handles cookie consent banners in Minimal or Accept All mode and logs handled sites locally (never logs Incognito).',
+    assetPattern: /auto-cookie-accepter.*\.zip$/i
   }
 ];
 

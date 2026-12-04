@@ -72,6 +72,16 @@
       "description": "Real-time collaborative shopping list PWA with offline support and instant sync.",
       "openUrl": "https://zentler-shopping--list.web.app",
       "updatedAt": "2026-12-04"
+    },
+    {
+      "id": "auto-cookie-accepter",
+      "target": "chrome",
+      "name": "Auto Cookie Accepter",
+      "version": "1.0.0",
+      "description": "Automatically handles cookie consent banners in Minimal or Accept All mode and logs handled sites locally (never logs Incognito).",
+      "downloadUrl": "https://github.com/yzentler/autoCookieExceptor/releases/download/v1.0.0/auto-cookie-accepter.zip",
+      "downloads": 0,
+      "updatedAt": "2026-12-04"
     }
   ]
 }
