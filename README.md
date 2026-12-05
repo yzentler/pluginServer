@@ -12,10 +12,13 @@ Live URL: **https://yzentler.github.io/pluginServer/**
 ├── index.html            # Web portal for 1-click downloads & instructions
 ├── registry.json         # Machine-readable catalog for scripts and future apps
 ├── plugins/              # Categorized plugin packages
+│   ├── antigravity/      # Antigravity plugins (.zip archives)
 │   ├── chrome/           # Chrome extensions (.zip archives)
 │   ├── intellij/         # IntelliJ / JetBrains plugins (.zip archives)
 │   └── mac/              # Mac apps (.dmg, .zip, .pkg)
 ├── scripts/              # Tested registry management scripts
+│   ├── categories.js
+│   ├── categories.test.js
 │   ├── update-registry.js
 │   └── update-registry.test.js
 └── .github/workflows/    # CI/CD and sync workflows
@@ -45,6 +48,17 @@ Live URL: **https://yzentler.github.io/pluginServer/**
 1. Visit **[https://yzentler.github.io/pluginServer/](https://yzentler.github.io/pluginServer/)** and filter by **Web Apps**.
 2. Click **Launch Web App ↗** to open the deployed application.
 3. In Chrome/Safari/Edge, click the **Install app** icon in the address bar to install it as a standalone desktop app.
+
+### For Gemini Apps:
+1. Visit **[https://yzentler.github.io/pluginServer/](https://yzentler.github.io/pluginServer/)** and filter by **Gemini Apps**.
+2. Click **Open in Gemini ↗** to launch the shared Gemini Canvas app in your browser.
+3. Sign in to your Google account if prompted — no local installation is required.
+
+### For Antigravity Plugins:
+1. Visit **[https://yzentler.github.io/pluginServer/](https://yzentler.github.io/pluginServer/)** and filter by **Antigravity**.
+2. Click **Download .zip** next to the desired plugin.
+3. Extract the `.zip` archive into `~/.gemini/config/plugins/<plugin-name>/` (global) or `.agents/plugins/<plugin-name>/` (workspace-only) so `plugin.json` is at the folder root.
+4. Open Antigravity's **Customizations** page to confirm the plugin is discovered and enabled.
 
 ### For macOS Apps:
 1. Visit **[https://yzentler.github.io/pluginServer/](https://yzentler.github.io/pluginServer/)** and filter by **Mac Apps**.
@@ -76,7 +90,7 @@ Run these two commands from `pluginServer`:
    import { updateRegistryFile } from './scripts/update-registry.js';
    updateRegistryFile('./registry.json', {
      id: '<extension-id>',
-     target: 'chrome', // or 'mac', 'intellij', 'webapp'
+     target: 'chrome', // or 'mac', 'intellij', 'webapp', 'gemini', 'antigravity'
      name: '<Extension Name>',
      version: '<new-version>',
      description: '<description>',

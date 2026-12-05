@@ -219,16 +219,18 @@
     </header>
 
     <div class="filter-bar" style="justify-content: space-between; align-items: center;">
-      <div style="display: flex; gap: 0.5rem; flex-wrap: wrap;">
-        <button class="filter-btn active" onclick="filterPlugins('all')">All</button>
-        <button class="filter-btn" onclick="filterPlugins('chrome')">Chrome</button>
-        <button class="filter-btn" onclick="filterPlugins('intellij')">IntelliJ</button>
-        <button class="filter-btn" onclick="filterPlugins('mac')">Mac Apps</button>
-        <button class="filter-btn" onclick="filterPlugins('webapp')">Web Apps</button>
-        <button class="filter-btn" onclick="filterPlugins('vscode')">VS Code</button>
+      <div role="group" aria-label="Filter by category" style="display: flex; gap: 0.5rem; flex-wrap: wrap;">
+        <button type="button" class="filter-btn active" data-target="all" aria-pressed="true">All</button>
+        <button type="button" class="filter-btn" data-target="chrome" aria-pressed="false">Chrome</button>
+        <button type="button" class="filter-btn" data-target="intellij" aria-pressed="false">IntelliJ</button>
+        <button type="button" class="filter-btn" data-target="mac" aria-pressed="false">Mac Apps</button>
+        <button type="button" class="filter-btn" data-target="webapp" aria-pressed="false">Web Apps</button>
+        <button type="button" class="filter-btn" data-target="gemini" aria-pressed="false">Gemini Apps</button>
+        <button type="button" class="filter-btn" data-target="antigravity" aria-pressed="false">Antigravity</button>
+        <button type="button" class="filter-btn" data-target="vscode" aria-pressed="false">VS Code</button>
       </div>
       <div>
-        <button id="check-updates-btn" class="filter-btn" onclick="checkForLiveUpdates()" style="border-color: var(--accent); color: var(--accent);">
+        <button type="button" id="check-updates-btn" class="filter-btn" style="border-color: var(--accent); color: var(--accent);">
           🔄 Check for Updates
         </button>
       </div>
@@ -277,9 +279,35 @@
         </li>
       </ol>
     </section>
+
+    <section class="instructions-card" style="margin-top: 1.5rem;">
+      <h2>How to use Gemini Canvas Apps</h2>
+      <ol>
+        <li>Click <strong>Open in Gemini ↗</strong> on the app card above.</li>
+        <li>Sign in to your Google account if prompted.</li>
+        <li>Interact with the app directly inside Gemini Canvas — no installation required.</li>
+        <li><em>(Optional)</em> Use Gemini's built-in copy/remix options if you want to customize your own version.</li>
+      </ol>
+    </section>
+
+    <section class="instructions-card" style="margin-top: 1.5rem;">
+      <h2>How to install Antigravity Plugins</h2>
+      <ol>
+        <li>Click <strong>Download .zip</strong> for the plugin above.</li>
+        <li>Extract the downloaded <code>.zip</code> archive into <code>~/.gemini/config/plugins/&lt;plugin-name&gt;/</code> (global) or <code>.agents/plugins/&lt;plugin-name&gt;/</code> (workspace-only) so <code>plugin.json</code> is at the folder root.</li>
+        <li>Open Antigravity's <strong>Customizations</strong> page to confirm the plugin is discovered and enabled (changes take effect live).</li>
+      </ol>
+    </section>
   </div>
 
-  <script>
+  <script type="module">
+    import {
+      formatTargetTag,
+      getOpenButtonText,
+      formatVersionTag,
+      filterPluginsByTarget
+    } from './scripts/categories.js';
+
     let registryData = [];
     let currentFilter = 'all';
 
@@ -444,12 +472,6 @@
       return 'Download';
     }
 
-    function formatTargetTag(target) {
-      if (target === 'webapp') return 'Web App';
-      if (target === 'mac') return 'Mac App';
-      return target;
-    }
-
     function formatDownloadsBadge(downloads) {
       if (typeof downloads !== 'number') return '';
       const label = downloads === 1 ? '1 download' : `${downloads.toLocaleString()} downloads`;
@@ -463,7 +485,9 @@
         return;
       }
 
-      container.innerHTML = plugins.map(plugin => `
+      container.innerHTML = plugins.map(plugin => {
+        const versionLabel = formatVersionTag(plugin.version);
+        return `
         <div class="plugin-card" data-target="${plugin.target}" data-id="${plugin.id}">
           <div class="plugin-header">
             <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.5rem;">
@@ -472,39 +496,45 @@
             </div>
             <div class="plugin-title">
               <span>${plugin.name}</span>
-              <span class="version-tag">${plugin.version.startsWith('v') ? plugin.version : 'v' + plugin.version}</span>
+              ${versionLabel ? `<span class="version-tag">${versionLabel}</span>` : ''}
             </div>
             <p class="plugin-desc">${plugin.description}</p>
           </div>
           <div class="actions">
-            ${plugin.downloadUrl ? `<a href="${plugin.downloadUrl}" class="btn btn-primary" download onclick="handleDownloadClick('${plugin.id}')">${getDownloadButtonText(plugin.downloadUrl, plugin.target)}</a>` : ''}
-            ${plugin.openUrl ? `<a href="${plugin.openUrl}" class="btn btn-primary" target="_blank" rel="noopener noreferrer">Launch Web App ↗</a>` : ''}
+            ${plugin.downloadUrl ? `<a href="${plugin.downloadUrl}" class="btn btn-primary" download data-download-id="${plugin.id}">${getDownloadButtonText(plugin.downloadUrl, plugin.target)}</a>` : ''}
+            ${plugin.openUrl ? `<a href="${plugin.openUrl}" class="btn btn-primary" target="_blank" rel="noopener noreferrer">${getOpenButtonText(plugin.target)}</a>` : ''}
           </div>
         </div>
-      `).join('');
+      `;
+      }).join('');
     }
 
     function renderCurrentView() {
-      if (currentFilter === 'all') {
-        renderPlugins(registryData);
-      } else {
-        renderPlugins(registryData.filter(p => p.target === currentFilter));
-      }
+      renderPlugins(filterPluginsByTarget(registryData, currentFilter));
     }
 
     function filterPlugins(target) {
       currentFilter = target;
-      document.querySelectorAll('.filter-btn').forEach(btn => {
-        if (btn.id === 'check-updates-btn') return;
-        btn.classList.toggle('active',
-          btn.textContent.toLowerCase() === target ||
-          (target === 'all' && btn.textContent === 'All') ||
-          (target === 'webapp' && btn.textContent === 'Web Apps') ||
-          (target === 'mac' && btn.textContent === 'Mac Apps')
-        );
+      document.querySelectorAll('.filter-btn[data-target]').forEach(btn => {
+        const isActive = btn.dataset.target === target;
+        btn.classList.toggle('active', isActive);
+        btn.setAttribute('aria-pressed', String(isActive));
       });
       renderCurrentView();
     }
+
+    document.querySelectorAll('.filter-btn[data-target]').forEach(btn => {
+      btn.addEventListener('click', () => filterPlugins(btn.dataset.target));
+    });
+
+    document.getElementById('check-updates-btn')?.addEventListener('click', checkForLiveUpdates);
+
+    document.getElementById('plugins-container')?.addEventListener('click', event => {
+      const link = event.target.closest('a[data-download-id]');
+      if (link) {
+        handleDownloadClick(link.dataset.downloadId);
+      }
+    });
 
     loadRegistry();
   </script>

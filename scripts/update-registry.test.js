@@ -228,6 +228,43 @@ test('formatReleaseToPlugin - accepts totalDownloads across releases when provid
   assert.equal(formatted.downloads, 120);
 });
 
+test('updateOrAddPlugin - supports gemini target with openUrl', () => {
+  const initialRegistry = { plugins: [] };
+  const geminiApp = {
+    id: 'concept-tree',
+    target: 'gemini',
+    name: 'Concept Tree',
+    version: 'live',
+    description: 'Canvas used to learn a concept.',
+    openUrl: 'https://share.gemini.google/AibDlxwVOXc6'
+  };
+
+  const result = updateOrAddPlugin(initialRegistry, geminiApp);
+  assert.equal(result.plugins.length, 1);
+  assert.equal(result.plugins[0].target, 'gemini');
+  assert.equal(result.plugins[0].openUrl, 'https://share.gemini.google/AibDlxwVOXc6');
+  assert.equal(result.plugins[0].downloadUrl, undefined);
+  assert.ok(result.plugins[0].updatedAt);
+});
+
+test('updateOrAddPlugin - supports antigravity target with zip downloadUrl', () => {
+  const initialRegistry = { plugins: [] };
+  const antigravityPlugin = {
+    id: 'sample-antigravity-plugin',
+    target: 'antigravity',
+    name: 'Sample Antigravity Plugin',
+    version: '1.0.0',
+    description: 'Custom Antigravity plugin bundle.',
+    downloadUrl: 'plugins/antigravity/sample-antigravity-plugin.zip'
+  };
+
+  const result = updateOrAddPlugin(initialRegistry, antigravityPlugin);
+  assert.equal(result.plugins.length, 1);
+  assert.equal(result.plugins[0].target, 'antigravity');
+  assert.equal(result.plugins[0].downloadUrl, 'plugins/antigravity/sample-antigravity-plugin.zip');
+  assert.ok(result.plugins[0].updatedAt);
+});
+
 
 
 

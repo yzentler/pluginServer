@@ -82,6 +82,15 @@
       "downloadUrl": "https://github.com/yzentler/autoCookieExceptor/releases/download/v1.0.0/auto-cookie-accepter.zip",
       "downloads": 2,
       "updatedAt": "2026-12-05"
+    },
+    {
+      "id": "concept-tree",
+      "target": "gemini",
+      "name": "Concept Tree",
+      "version": "live",
+      "description": "Canvas used to learn a concept.",
+      "openUrl": "https://share.gemini.google/oLR1YldXrlyu",
+      "updatedAt": "2026-12-04"
     }
   ]
 }
