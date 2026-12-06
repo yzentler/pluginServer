@@ -33,6 +33,14 @@ const TRACKED_REPOSITORIES = [
     name: 'Auto Cookie Accepter',
     description: 'Automatically handles cookie consent banners in Minimal or Accept All mode and logs handled sites locally.',
     assetPattern: /auto-cookie-accepter.*\.zip$/i
+  },
+  {
+    repo: 'yzentler/code-explorer-plugin',
+    id: 'code-explorer',
+    target: 'antigravity',
+    name: 'Code Explorer',
+    description: 'Tree-structured, codebase-verified branching discussions with concept drill-downs, pruning, and staleness tracking.',
+    assetPattern: /code-explorer.*\.zip$/i
   }
 ];
 

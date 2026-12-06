@@ -22,7 +22,7 @@
       "description": "Right-click any headline or press Alt+V to reveal the hidden answer behind clickbait.",
       "downloadUrl": "https://github.com/yzentler/clickbaitRemover/releases/download/v2.3.0/clickbait-remover.zip",
       "downloads": 0,
-      "updatedAt": "2026-12-05"
+      "updatedAt": "2026-12-06"
     },
     {
       "id": "focusMaster",
@@ -71,7 +71,7 @@
       "version": "live",
       "description": "Real-time collaborative shopping list PWA with offline support and instant sync.",
       "openUrl": "https://zentler-shopping--list.web.app",
-      "updatedAt": "2026-12-05"
+      "updatedAt": "2026-12-06"
     },
     {
       "id": "auto-cookie-accepter",
@@ -81,7 +81,7 @@
       "description": "Automatically handles cookie consent banners in Minimal or Accept All mode and logs handled sites locally.",
       "downloadUrl": "https://github.com/yzentler/autoCookieExceptor/releases/download/v1.0.0/auto-cookie-accepter.zip",
       "downloads": 2,
-      "updatedAt": "2026-12-05"
+      "updatedAt": "2026-12-06"
     },
     {
       "id": "concept-tree",
@@ -91,6 +91,16 @@
       "description": "Canvas used to learn a concept.",
       "openUrl": "https://share.gemini.google/oLR1YldXrlyu",
       "updatedAt": "2026-12-04"
+    },
+    {
+      "id": "code-explorer",
+      "target": "antigravity",
+      "name": "Code Explorer",
+      "version": "0.1.0",
+      "description": "Tree-structured, codebase-verified branching discussions with concept drill-downs, pruning, and staleness tracking.",
+      "downloadUrl": "https://github.com/yzentler/code-explorer-plugin/releases/download/v0.1.0/code-explorer-plugin-v0.1.0.zip",
+      "downloads": 0,
+      "updatedAt": "2026-12-06"
     }
   ]
 }
